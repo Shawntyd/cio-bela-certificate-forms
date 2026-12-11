@@ -104,9 +104,11 @@
       <div class="snote">↓ Please scroll to read the full waiver</div>
       <div class="wbox" id="w2"></div>
       <div class="snote">↓ Please scroll to read the full artist release</div>
+      <div class="wbox" id="w3" style="max-height:none"></div>
+      <div class="snote"></div>
 
       <div class="wtitle">Electronic Signature</div>
-      <p style="font-size:14px;margin-bottom:14px">By typing your full legal name and checking both boxes below, you confirm you have read and agree to be bound by both the Cio Bela Salons Client Waiver and the Artist-Specific Liability Release. Legally binding under TUETA and the E-SIGN Act.</p>
+      <p style="font-size:14px;margin-bottom:14px">By typing your full legal name and checking both boxes below, you confirm you have read and agree to be bound by both the Cio Bela Salons Client Waiver and the Artist-Specific Liability Release, and to the Photo &amp; Social Media Consent. Legally binding under TUETA and the E-SIGN Act.</p>
       <label class="f" for="sig">Full Legal Name (Electronic Signature)</label>
       <input type="text" id="sig" autocomplete="name">
       <label class="check"><input type="checkbox" id="c1"><span>I have read and agree to the Cio Bela Salons Client Waiver &amp; Consent.</span></label>
@@ -133,7 +135,7 @@
 <script>
 const WORKER_URL = 'https://cio-bela-cert-forms.shawntyd96.workers.dev';
 const ARTIST = 'Londyn Cook';
-const VERSION = 'lash-cert-v1.0';
+const VERSION = 'lash-cert-v1.1';
 
 // Waiver text: copied word for word from the live lash booking flow.
 // Only the deposit lines in section 6 were changed to certificate terms.
@@ -204,16 +206,24 @@ const ARTISTW = {
   ]
 };
 
+const PHOTO = {
+  title: 'Photo & Social Media Consent',
+  sections: [
+    ['', [
+      ['p','Client grants Cio Bela Salons and its independent artists permission to photograph completed lash work for use on social media platforms including but not limited to Instagram and TikTok, and for use on the Cio Bela Salons website and marketing materials. Photos will generally focus on lash work only. Client may opt out of photo consent by notifying the artist at the time of service. This consent does not include use of Client\'s face or personal identifying information without separate written consent.']]]
+  ]
+};
+
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function render(doc, el){
   let h = `<div class="wtitle">${esc(doc.title)}</div>`;
   for (const [head, parts] of doc.sections){
-    h += `<div class="wh">${esc(head)}</div>`;
+    if (head) h += `<div class="wh">${esc(head)}</div>`;
     for (const [t, v] of parts) h += t === 'p' ? `<p>${esc(v)}</p>` : `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   }
   document.getElementById(el).innerHTML = h;
 }
-render(SALON,'w1'); render(ARTISTW,'w2');
+render(SALON,'w1'); render(ARTISTW,'w2'); render(PHOTO,'w3');
 
 const $ = id => document.getElementById(id);
 const today = () => new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
@@ -271,16 +281,17 @@ function buildPdf(v){
    'Pricing is a starting point. Your artist will always communicate any adjustments before proceeding.']
    .forEach(t => line('• ' + t, 9.5, 'normal', 3, 6));
   line('[X] I have read and understood the certificate and cancellation policy. I respect our artist\'s time.', 9.5, 'bold');
-  for (const doc of [SALON, ARTISTW]){
+  for (const doc of [SALON, ARTISTW, PHOTO]){
     y += 10; line(doc.title, 12, 'bold', 6);
     for (const [head, parts] of doc.sections){
-      y += 2; line(head, 10, 'bold', 4);
+      y += 2; if (head) line(head, 10, 'bold', 4);
       for (const [t, val] of parts) (t === 'p' ? [val] : val.map(x => '• ' + x)).forEach(x => line(x, 9.5, 'normal', 3, t === 'p' ? 0 : 6));
     }
   }
   y += 12; line('Electronic Signature', 12, 'bold', 6);
   line('[X] I have read and agree to the Cio Bela Salons Client Waiver & Consent.', 9.5);
   line(`[X] I have read and agree to the Artist-Specific Liability Release for ${ARTIST}.`, 9.5);
+  line('Signing also confirms the Photo & Social Media Consent above.', 9.5);
   line(`Signed by: ${v.signature}`, 11, 'bold', 6);
   line(`Signed electronically on ${new Date(v.signedAt).toLocaleString('en-US',{timeZone:'America/Chicago'})} (Central). Record ID: ${v.id}. Version: ${VERSION}.`, 8.5);
   line('Legally binding under TUETA and the E-SIGN Act.', 8.5);
