@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Certificate Forms: Signed Records | Cio Bela</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  body{background:#F5F0E8;color:#2C2016;font-family:'Jost',sans-serif;font-weight:300;margin:0}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 18px}
+  h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:40px;margin:0 0 6px}
+  .sub{color:#7A6A58;font-size:14px;margin-bottom:22px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  input{flex:1;min-width:180px;padding:12px;border:1px solid #E4D9C8;border-radius:4px;font:16px 'Jost',sans-serif}
+  button{padding:12px 18px;border:0;border-radius:3px;background:#2C2016;color:#F5F0E8;font:12px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+  .rec{background:#FBF8F3;border:1px solid #E4D9C8;border-radius:6px;padding:16px 18px;margin-top:14px;font-size:14px}
+  .rec b{font-weight:500}
+  .nm{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px}
+  .meta{color:#7A6A58;font-size:12.5px;margin-top:6px}
+  .ok{color:#5C7A4A}
+  #msg{color:#A2443A;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Certificate Forms</h1>
+  <div class="sub">Signed lash forms from holiday certificate clients (Londyn Cook). Separate from the booking system's waiver records. Full contact details stay in Cloudflare.</div>
+  <div class="row">
+    <button id="load">Refresh</button>
+    <button id="csv" style="background:transparent;color:#2C2016;border:1px solid #2C2016">Download CSV</button>
+  </div>
+  <div id="msg"></div>
+  <div id="list"></div>
+</div>
+<script>
+const WORKER_URL = 'https://cio-bela-cert-forms.shawntyd96.workers.dev';
+let rows = [];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){
+  const msg = document.getElementById('msg'); msg.textContent = 'Loading…';
+  try{
+    const r = await fetch(WORKER_URL + '/list');
+    rows = await r.json();
+    msg.textContent = rows.length ? '' : 'No signed forms yet.';
+    document.getElementById('list').innerHTML = rows.map(x => `<div class="rec">
+      <div class="nm">${esc(x.firstName)} ${esc(x.lastName)}</div>
+      <div>Certificate: <b>${esc(x.certificateCode || 'not provided')}</b> · Appointment: <b>${esc(x.appointmentDate || 'not scheduled')}</b></div>
+      ${x.notes ? `<div>Notes: ${esc(x.notes)}</div>` : ''}
+      <div class="ok">✓ Policy · ✓ Salon waiver · ✓ Artist release · Signed as "${esc(x.signature)}"</div>
+      <div class="meta">${new Date(x.signedAt).toLocaleString('en-US',{timeZone:'America/Chicago'})} · ${esc(x.artistName)} · ${esc(x.waiverVersion)}</div>
+    </div>`).join('');
+  }catch(e){ msg.textContent = 'Could not load records.'; }
+}
+document.getElementById('load').onclick = load;
+load();
+document.getElementById('csv').onclick = () => {
+  if (!rows.length) { document.getElementById('msg').textContent = 'Load the records first.'; return; }
+  const cols = ['signedAt','firstName','lastName','certificateCode','appointmentDate','notes','signature','artistName','waiverVersion','id'];
+  const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => '"' + String(r[c] ?? '').replace(/"/g,'""') + '"').join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'cio-bela-certificate-forms.csv'; a.click();
+};
+</script>
+</body>
+</html>

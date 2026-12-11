@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Certificate Client Forms | Cio Bela Salons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{--cream:#F5F0E8;--bark:#2C2016;--gold:#B8935A;--goldl:#D4B896;--char:#1A1410;--card:#FBF8F3;--line:#E4D9C8;--muted:#7A6A58;--err:#A2443A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--bark);font-family:'Jost',sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 22px 80px}
+  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-align:center}
+  h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(38px,8vw,56px);line-height:1.05;text-align:center;margin:14px 0 10px}
+  .rule{display:flex;align-items:center;gap:12px;margin:18px auto 22px;max-width:380px}
+  .rule:before,.rule:after{content:"";flex:1;height:1px;background:var(--goldl)}
+  .rule i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+  .lede{text-align:center;color:var(--muted);font-size:15px;max-width:520px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 24px;margin-top:26px}
+  .step{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.15;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .full{grid-column:1/-1}
+  label.f{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:4px;background:#fff;font:400 16px 'Jost',sans-serif;color:var(--bark)}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .note p{margin-bottom:12px;font-size:15px}
+  .pol{list-style:none;margin:16px 0}
+  .pol li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .pol li:last-child{border-bottom:1px solid var(--line)}
+  .pol b{font-weight:500;display:block}
+  .ic{flex:0 0 22px;height:22px;border-radius:50%;border:1px solid var(--goldl);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px}
+  .wbox{max-height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:4px;background:#fff;padding:20px 18px;font-size:14px;-webkit-overflow-scrolling:touch}
+  .wtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;margin-bottom:10px}
+  .wh{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px;font-weight:500}
+  .wbox p{margin-bottom:8px}.wbox ul{margin:0 0 8px 18px}.wbox li{margin-bottom:4px}
+  .snote{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 22px}
+  .check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;margin-top:14px;cursor:pointer}
+  .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--gold);flex:0 0 18px}
+  .sigdate{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .btn{display:block;width:100%;margin-top:26px;padding:16px;border:0;border-radius:3px;background:var(--bark);color:var(--cream);font:400 13px 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:transparent;color:var(--bark);border:1px solid var(--bark)}
+  .err{color:var(--err);font-size:14px;margin-top:12px;min-height:1px}
+  .done{text-align:center}
+  .done h2{font-size:38px}
+  .done p{margin:10px auto;max-width:480px}
+  footer{text-align:center;margin-top:40px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .hide{display:none}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:24px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Cio Bela Salons</div>
+  <h1>Your Lash Appointment Forms</h1>
+  <div class="rule"><i></i></div>
+  <p class="lede">For holiday certificate clients of Londyn Cook. Please complete these forms before your appointment. It takes about five minutes, and no payment is needed.</p>
+
+  <form id="f" novalidate>
+    <!-- 1. Details -->
+    <div class="card">
+      <div class="step">Step 1</div>
+      <h2>Your details</h2>
+      <div class="grid">
+        <div><label class="f" for="first">First Name</label><input type="text" id="first" autocomplete="given-name" required></div>
+        <div><label class="f" for="last">Last Name</label><input type="text" id="last" autocomplete="family-name" required></div>
+        <div><label class="f" for="email">Email Address</label><input type="email" id="email" autocomplete="email" required></div>
+        <div><label class="f" for="phone">Phone Number</label><input type="tel" id="phone" autocomplete="tel" required></div>
+        <div><label class="f" for="code">Certificate Code</label><input type="text" id="code" autocomplete="off"><div class="hint">Found on your certificate, if you have it handy.</div></div>
+        <div><label class="f" for="appt">Appointment Date</label><input type="date" id="appt"><div class="hint">Leave blank if you haven't scheduled yet.</div></div>
+        <div class="full"><label class="f" for="notes">Notes for Your Artist (optional)</label><textarea id="notes" rows="3"></textarea></div>
+      </div>
+    </div>
+
+    <!-- 2. Note from our artists -->
+    <div class="card note">
+      <div class="step">Step 2</div>
+      <h2>A Note From Our Artists 🌸</h2>
+      <p>Our lash artists are independent creatives. This is their craft, their passion, and their livelihood. When an appointment is missed or cancelled last-minute, that time slot cannot be filled and their income is directly affected.</p>
+      <p>We ask that you treat your appointment with the same care our artists put into their work. These policies exist to protect them and to ensure every client gets the undivided attention they deserve.</p>
+      <div class="wh">Cancellation &amp; Rescheduling Policy</div>
+      <ul class="pol">
+        <li><span class="ic">✓</span><span><b>More than 24 hours: You're good!</b>Reschedule once at no charge. Your certificate carries over to the new appointment.</span></li>
+        <li><span class="ic">♡</span><span><b>Within 24 hours: Certificate is voided</b>Your artist has held this time for you. The certificate will not be refunded or reissued. No exceptions.</span></li>
+        <li><span class="ic">♡</span><span><b>No-show: Certificate is voided</b>If something comes up, please reach out. Repeated no-shows may result in booking restrictions.</span></li>
+        <li><span class="ic">!</span><span><b>Running late? Please text ahead.</b>Arriving 15+ minutes late may result in a shortened service. Certificate remains non-refundable.</span></li>
+        <li><span class="ic">!</span><span><b>Pricing is a starting point.</b>Your artist will always communicate any adjustments before proceeding. No surprises.</span></li>
+      </ul>
+      <p>Thank you for being here. These policies exist so our artists can show up for you fully, every single time. We look forward to your visit. 🌸</p>
+      <label class="check"><input type="checkbox" id="pol"><span>I have read and understood the certificate and cancellation policy. I respect our artist's time.</span></label>
+    </div>
+
+    <!-- 3. Waivers -->
+    <div class="card">
+      <div class="step">Step 3</div>
+      <h2>Waiver &amp; consent</h2>
+      <div class="wbox" id="w1"></div>
+      <div class="snote">↓ Please scroll to read the full waiver</div>
+      <div class="wbox" id="w2"></div>
+      <div class="snote">↓ Please scroll to read the full artist release</div>
+
+      <div class="wtitle">Electronic Signature</div>
+      <p style="font-size:14px;margin-bottom:14px">By typing your full legal name and checking both boxes below, you confirm you have read and agree to be bound by both the Cio Bela Salons Client Waiver and the Artist-Specific Liability Release. Legally binding under TUETA and the E-SIGN Act.</p>
+      <label class="f" for="sig">Full Legal Name (Electronic Signature)</label>
+      <input type="text" id="sig" autocomplete="name">
+      <label class="check"><input type="checkbox" id="c1"><span>I have read and agree to the Cio Bela Salons Client Waiver &amp; Consent.</span></label>
+      <label class="check"><input type="checkbox" id="c2"><span>I have read and agree to the Artist-Specific Liability Release for Londyn Cook.</span></label>
+      <div class="sigdate" id="sigdate"></div>
+
+      <button class="btn" type="submit" id="go">I Agree, Submit My Forms →</button>
+      <div class="err" id="err"></div>
+    </div>
+  </form>
+
+  <div class="card done hide" id="done">
+    <div class="step">Complete</div>
+    <h2>You're All Set.</h2>
+    <p>Your signed forms were saved for Londyn and the Cio Bela team. Thank you!</p>
+    <p style="color:var(--muted);font-size:14px">Save a copy for your records below.</p>
+    <button class="btn" type="button" id="save">Save My Signed Copy (PDF)</button>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:18px">To schedule or reschedule, call or text the salon team at <a href="tel:8322293155" style="color:var(--bark)">832-229-3155</a>.<br>When you arrive, look for the "Chinary Salon" sign.</p>
+  </div>
+
+  <footer>ciobelasalons.com</footer>
+</div>
+
+<script>
+const WORKER_URL = 'https://cio-bela-cert-forms.shawntyd96.workers.dev';
+const ARTIST = 'Londyn Cook';
+const VERSION = 'lash-cert-v1.0';
+
+// Waiver text: copied word for word from the live lash booking flow.
+// Only the deposit lines in section 6 were changed to certificate terms.
+const SALON = {
+  title: 'Cio Bela Salons: Client Waiver & Consent',
+  sections: [
+    ['1. Parties & Services', [
+      ['p','This Client Waiver and Consent Agreement is entered into between the undersigned client and Cio Bela Salons, which operates exclusively as a shared studio space and booking platform. All lash services are performed by independent contractors classified as 1099 self-employed individuals.'],
+      ['p','Important: Lash artists at Cio Bela Salons are not employees, agents, or representatives of Cio Bela Salons. Cio Bela Salons does not supervise, direct, or control how independent artists perform services. Cio Bela Salons bears no responsibility or liability for any services performed by independent contractor artists.']]],
+    ['2. Health & Condition Disclosure', [
+      ['p','Client certifies at the time of service:'],
+      ['ul',['No eye infections, including pink eye (conjunctivitis), styes, or blepharitis.',
+        'No open wounds, cuts, rashes, inflamed or broken skin on or around the eyelids.',
+        'No recent eye surgery, including LASIK or cataract surgery, unless cleared by a physician.',
+        'Contact lenses will be removed before the service.',
+        'All known allergies or sensitivities to lash adhesives (cyanoacrylate), latex, medical tape, primers, or removers are disclosed.',
+        'Any medical conditions or treatments that may affect the eyes or natural lashes, including chemotherapy, thyroid conditions, or prescription lash growth treatments, are disclosed.']]]],
+    ['3. Assumption of Risk', [
+      ['ul',['Allergic reactions to lash adhesive, primers, removers, tape, or eye pads, which may include redness, itching, or swelling.',
+        'Eye irritation, including watering, stinging, or redness during or after service.',
+        'Infection risk despite compliance with TDLR sanitation rules.',
+        'Natural lash damage, including breakage, thinning, or shedding, especially if aftercare instructions are not followed.',
+        'Adhesive fumes, which may cause temporary eye or respiratory sensitivity.',
+        'Aggravation of pre-existing conditions not disclosed at booking.']]]],
+    ['4. Release of Liability', [
+      ['p','To the fullest extent permitted by Texas law, client releases, waives, and discharges Cio Bela Salons, its owners, officers, directors, managers, successors, and assigns from all liability arising from services performed by independent contractor artists.'],
+      ['ul',['Cio Bela Salons is a studio space and booking platform only, not the service provider.',
+        'All service-related claims must be directed to the individual independent contractor artist.',
+        'Cio Bela Salons makes no warranty regarding service quality, safety, or outcome.',
+        'Cio Bela Salons cannot be held vicariously liable for independent contractor conduct.',
+        'Each independent contractor is solely responsible for their acts and TDLR compliance.']],
+      ['p','This release expressly covers any and all claims arising from the sole, joint, or concurrent negligence or gross negligence of Cio Bela Salons, its owners, officers, managers, agents, and assigns, to the fullest extent permitted by Texas law.']]],
+    ['5. Independent Contractor Status', [
+      ['ul',['All artists are 1099 self-employed individuals, not employees of Cio Bela Salons.',
+        'Cio Bela Salons does not supervise or control service delivery methods.',
+        'Each artist operates as an independent business entity.',
+        'Each artist maintains their own valid TDLR license authorizing eyelash extension services.']]]],
+    ['6. Certificate & Cancellation Policy', [
+      ['ul',['Certificate: Holiday certificates are non-refundable and are applied toward the service shown on the certificate.',
+        '24+ hours notice: May reschedule once. Certificate transfers to the new appointment.',
+        'Within 24 hours: Certificate is voided. No exceptions.',
+        'No-show: Certificate is voided. May result in future booking restrictions.',
+        'Late arrivals (15+ min): Appointment may be shortened. Certificate remains non-refundable.',
+        'Pricing: All listed prices are starting prices. Artist will communicate any adjustments before proceeding.']]]],
+    ['7. TDLR Complaint Rights', [
+      ['p','The Texas Department of Licensing and Regulation (TDLR) regulates eyelash extension services in Texas. To file a complaint: tdlr.texas.gov/complaints · (800) 803-9202 · P.O. Box 12157, Austin, TX 78711']]],
+    ['8. Governing Law', [
+      ['p','This Agreement is governed by Texas law. Disputes shall be resolved in Montgomery County, Texas. If any provision is found unenforceable, remaining provisions continue in full force.']]]
+  ]
+};
+const ARTISTW = {
+  title: 'Artist-Specific Liability Release: ' + ARTIST,
+  sections: [
+    ['1. Identification of Service Provider', [
+      ['p',`I understand that the lash services I am receiving are provided solely and exclusively by ${ARTIST}, an independent contractor. I acknowledge that ${ARTIST} is not an employee, agent, or representative of Cio Bela Salons. Cio Bela Salons provides studio space and booking services only and does not supervise, direct, or control the manner in which any independent contractor performs their services.`]]],
+    ['2. Assumption of Risks', [
+      ['p','I understand that eyelash extension services involve inherent risks, including but not limited to:'],
+      ['ul',['Eye infections despite proper sanitation practices.',
+        'Allergic reactions to lash adhesives, primers, removers, tape, or eye pads.',
+        'Eye irritation, redness, watering, or swelling.',
+        'Damage to or loss of natural lashes.',
+        'Aggravation of any pre-existing eye or skin conditions.']],
+      ['p','I hereby voluntarily and knowingly assume full responsibility for all such risks.']]],
+    ['3. Release of Independent Contractor', [
+      ['p',`In consideration of the services provided, I hereby release, waive, and discharge ${ARTIST} from any and all claims, demands, liabilities, or causes of action of any kind or nature, whether in law or in equity, that may arise from or be related to any bodily injury, property damage, or other loss sustained by me during or as a result of the services performed by ${ARTIST}, including but not limited to claims arising from the artist's negligence.`]]],
+    ['4. Indemnification', [
+      ['p',`I agree to indemnify and hold harmless ${ARTIST} from any and all losses, costs, damages, and expenses, including reasonable attorney's fees, incurred by the artist as a result of any claim brought by me, or on my behalf, relating to the services performed.`]]]
+  ]
+};
+
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(doc, el){
+  let h = `<div class="wtitle">${esc(doc.title)}</div>`;
+  for (const [head, parts] of doc.sections){
+    h += `<div class="wh">${esc(head)}</div>`;
+    for (const [t, v] of parts) h += t === 'p' ? `<p>${esc(v)}</p>` : `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  }
+  document.getElementById(el).innerHTML = h;
+}
+render(SALON,'w1'); render(ARTISTW,'w2');
+
+const $ = id => document.getElementById(id);
+const today = () => new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+$('sigdate').textContent = 'Date signed: ' + today();
+
+let saved = null;
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); $('err').textContent = '';
+  const v = {
+    firstName:$('first').value.trim(), lastName:$('last').value.trim(), email:$('email').value.trim(),
+    phone:$('phone').value.trim(), certificateCode:$('code').value.trim(), appointmentDate:$('appt').value,
+    notes:$('notes').value.trim(), signature:$('sig').value.trim(),
+    policyAgreed:$('pol').checked, salonWaiverSigned:$('c1').checked, artistWaiverSigned:$('c2').checked, waiverVersion:VERSION
+  };
+  const miss = [];
+  if(!v.firstName) miss.push('first name'); if(!v.lastName) miss.push('last name');
+  if(!/^\S+@\S+\.\S+$/.test(v.email)) miss.push('a valid email'); if(v.phone.replace(/\D/g,'').length<10) miss.push('a phone number');
+  if(!v.policyAgreed) miss.push('the policy checkbox in Step 2');
+  if(!v.signature) miss.push('your full legal name as your signature');
+  if(!v.salonWaiverSigned || !v.artistWaiverSigned) miss.push('both waiver checkboxes');
+  if(miss.length){ $('err').textContent = 'Please add ' + miss.join(', ') + '.'; return; }
+
+  $('go').disabled = true; $('go').textContent = 'Saving…';
+  try{
+    const r = await fetch(WORKER_URL + '/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(v)});
+    const j = await r.json();
+    if(!r.ok || !j.success) throw new Error(j.error || 'Save failed');
+    saved = Object.assign(v, {id:j.id, signedAt:j.signedAt});
+    $('f').classList.add('hide'); $('done').classList.remove('hide'); window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){
+    $('err').textContent = 'We could not save your forms. Please check your connection and try again, or text us at 832-229-3155.';
+    $('go').disabled = false; $('go').textContent = 'I Agree, Submit My Forms →';
+  }
+});
+
+function buildPdf(v){
+  const { jsPDF } = window.jspdf; const d = new jsPDF({unit:'pt', format:'letter'});
+  const W = 612, M = 54, max = W - 2*M; let y = 64;
+  const need = n => { if (y + n > 740){ d.addPage(); y = 64; } };
+  const line = (txt, size=10, style='normal', gap=4, indent=0) => {
+    d.setFont('helvetica', style); d.setFontSize(size);
+    for (const l of d.splitTextToSize(txt, max - indent)){ need(size+gap); d.text(l, M+indent, y); y += size + gap; }
+  };
+  d.setTextColor(44,32,22);
+  line('CIO BELA SALONS', 9, 'normal', 6); line('Lash Appointment Forms: Holiday Certificate Client', 16, 'bold', 10);
+  line(`Client: ${v.firstName} ${v.lastName}   |   Email: ${v.email}   |   Phone: ${v.phone}`, 9.5);
+  line(`Artist: ${ARTIST}   |   Certificate code: ${v.certificateCode || 'not provided'}   |   Appointment date: ${v.appointmentDate || 'to be scheduled'}`, 9.5);
+  if (v.notes) line('Notes for artist: ' + v.notes, 9.5);
+  y += 8;
+  line('Cancellation & Rescheduling Policy', 12, 'bold', 6);
+  ['More than 24 hours: Reschedule once at no charge. Your certificate carries over to the new appointment.',
+   'Within 24 hours: Certificate is voided. The certificate will not be refunded or reissued. No exceptions.',
+   'No-show: Certificate is voided. Repeated no-shows may result in booking restrictions.',
+   'Running late: Arriving 15+ minutes late may result in a shortened service. Certificate remains non-refundable.',
+   'Pricing is a starting point. Your artist will always communicate any adjustments before proceeding.']
+   .forEach(t => line('• ' + t, 9.5, 'normal', 3, 6));
+  line('[X] I have read and understood the certificate and cancellation policy. I respect our artist\'s time.', 9.5, 'bold');
+  for (const doc of [SALON, ARTISTW]){
+    y += 10; line(doc.title, 12, 'bold', 6);
+    for (const [head, parts] of doc.sections){
+      y += 2; line(head, 10, 'bold', 4);
+      for (const [t, val] of parts) (t === 'p' ? [val] : val.map(x => '• ' + x)).forEach(x => line(x, 9.5, 'normal', 3, t === 'p' ? 0 : 6));
+    }
+  }
+  y += 12; line('Electronic Signature', 12, 'bold', 6);
+  line('[X] I have read and agree to the Cio Bela Salons Client Waiver & Consent.', 9.5);
+  line(`[X] I have read and agree to the Artist-Specific Liability Release for ${ARTIST}.`, 9.5);
+  line(`Signed by: ${v.signature}`, 11, 'bold', 6);
+  line(`Signed electronically on ${new Date(v.signedAt).toLocaleString('en-US',{timeZone:'America/Chicago'})} (Central). Record ID: ${v.id}. Version: ${VERSION}.`, 8.5);
+  line('Legally binding under TUETA and the E-SIGN Act.', 8.5);
+  return d;
+}
+
+$('save').addEventListener('click', async () => {
+  if(!saved) return;
+  const name = `CioBela-Lash-Forms-${saved.firstName}-${saved.lastName}.pdf`.replace(/[^A-Za-z0-9._-]/g,'');
+  const blob = buildPdf(saved).output('blob');
+  const file = new File([blob], name, {type:'application/pdf'});
+  try{
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:'Cio Bela signed forms'}); return; }
+  }catch(e){ if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+</body>
+</html>
