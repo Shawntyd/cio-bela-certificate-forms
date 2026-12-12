@@ -25,11 +25,12 @@
 <body>
 <div class="wrap">
   <h1>Client Forms</h1>
-  <div class="sub">Signed forms from the no-deposit client forms pages. Separate from the booking system's waiver records. Full contact details stay in Cloudflare.</div>
+  <div class="sub">Signed forms from the no-deposit client forms pages. Separate from the booking system's waiver records. Contact details and consultation answers are kept privately in Cloudflare and the nightly backup.</div>
   <div class="row">
     <button id="load">Refresh</button>
     <button id="csv" style="background:transparent;color:#2C2016;border:1px solid #2C2016">Download CSV</button>
   </div>
+  <div id="bk" style="font-size:13px;color:#7A6A58;margin-top:12px"></div>
   <div id="msg"></div>
   <div id="list"></div>
 </div>
@@ -41,14 +42,16 @@ async function load(){
   const msg = document.getElementById('msg'); msg.textContent = 'Loading…';
   try{
     const r = await fetch(WORKER_URL + '/list');
-    rows = await r.json();
+    const data = await r.json(); rows = data.records || data;
+    const lb = data.lastBackup; document.getElementById('bk').innerHTML = lb ? (lb.ok ? '✓ Last backup: ' : '⚠ Last backup had a problem: ') + new Date(lb.at).toLocaleString('en-US',{timeZone:'America/Chicago'}) + ' (' + lb.count + ' records)' : '⚠ No backup has run yet';
     msg.textContent = rows.length ? '' : 'No signed forms yet.';
     document.getElementById('list').innerHTML = rows.map(x => `<div class="rec">
-      <div class="nm">${esc(x.firstName)} ${esc(x.lastName)}</div>
+      <div class="nm">${esc(x.firstName)} ${esc(x.lastName)} <span style="font-family:Jost,sans-serif;font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B8935A">${esc(x.service || 'Lashes')} · ${esc(x.artistName)}</span></div>
       <div>Code: <b>${esc(x.certificateCode || 'none')}</b> · Appointment: <b>${esc(x.appointmentDate || 'not scheduled')}</b></div>
+      ${x.clientType ? `<div>Client type: ${esc(x.clientType)}${x.consultationOnFile ? ' · Consultation form on file' : ''}</div>` : ''}
       ${x.notes ? `<div>Notes: ${esc(x.notes)}</div>` : ''}
-      <div class="ok">✓ Policy · ✓ Salon waiver · ✓ Artist release · Signed as "${esc(x.signature)}"</div>
-      <div class="meta">${new Date(x.signedAt).toLocaleString('en-US',{timeZone:'America/Chicago'})} · ${esc(x.artistName)} · ${esc(x.waiverVersion)}</div>
+      <div class="ok">✓ Policy · ✓ Salon waiver · ✓ Artist release${x.consultationOnFile ? ' · ✓ Consultation' : ''} · Signed as "${esc(x.signature)}"</div>
+      <div class="meta">${new Date(x.signedAt).toLocaleString('en-US',{timeZone:'America/Chicago'})} · ${esc(x.waiverVersion)}</div>
     </div>`).join('');
   }catch(e){ msg.textContent = 'Could not load records.'; }
 }
@@ -56,7 +59,7 @@ document.getElementById('load').onclick = load;
 load();
 document.getElementById('csv').onclick = () => {
   if (!rows.length) { document.getElementById('msg').textContent = 'Load the records first.'; return; }
-  const cols = ['signedAt','firstName','lastName','certificateCode','appointmentDate','notes','signature','artistName','waiverVersion','id'];
+  const cols = ['signedAt','service','artistName','firstName','lastName','clientType','consultationOnFile','certificateCode','appointmentDate','notes','signature','waiverVersion','id'];
   const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => '"' + String(r[c] ?? '').replace(/"/g,'""') + '"').join(','))).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'cio-bela-client-forms.csv'; a.click();
 };

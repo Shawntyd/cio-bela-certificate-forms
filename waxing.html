@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Waxing Client Forms | Cio Bela Salons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{--cream:#F5F0E8;--bark:#2C2016;--gold:#B8935A;--goldl:#D4B896;--char:#1A1410;--card:#FBF8F3;--line:#E4D9C8;--muted:#7A6A58;--err:#A2443A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--bark);font-family:'Jost',sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:48px 22px 80px}
+  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);text-align:center}
+  h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(38px,8vw,56px);line-height:1.05;text-align:center;margin:14px 0 10px}
+  .rule{display:flex;align-items:center;gap:12px;margin:18px auto 22px;max-width:380px}
+  .rule:before,.rule:after{content:"";flex:1;height:1px;background:var(--goldl)}
+  .rule i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+  .lede{text-align:center;color:var(--muted);font-size:15px;max-width:520px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 24px;margin-top:26px}
+  .step{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.15;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .full{grid-column:1/-1}
+  label.f{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=email],input[type=tel],input[type=date],textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:4px;background:#fff;font:400 16px 'Jost',sans-serif;color:var(--bark)}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .note p{margin-bottom:12px;font-size:15px}
+  .pol{list-style:none;margin:16px 0}
+  .pol li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .pol li:last-child{border-bottom:1px solid var(--line)}
+  .pol b{font-weight:500;display:block}
+  .ic{flex:0 0 22px;height:22px;border-radius:50%;border:1px solid var(--goldl);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px}
+  .wbox{max-height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:4px;background:#fff;padding:20px 18px;font-size:14px;-webkit-overflow-scrolling:touch}
+  .wtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;margin-bottom:10px}
+  .wh{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px;font-weight:500}
+  .wbox p{margin-bottom:8px}.wbox ul{margin:0 0 8px 18px}.wbox li{margin-bottom:4px}
+  .snote{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 22px}
+  .check{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;margin-top:14px;cursor:pointer}
+  .check input[type=radio]{border-radius:50%}
+  .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--gold);flex:0 0 18px}
+  .sigdate{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .btn{display:block;width:100%;margin-top:26px;padding:16px;border:0;border-radius:3px;background:var(--bark);color:var(--cream);font:400 13px 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:transparent;color:var(--bark);border:1px solid var(--bark)}
+  .err{color:var(--err);font-size:14px;margin-top:12px;min-height:1px}
+  .done{text-align:center}
+  .done h2{font-size:38px}
+  .done p{margin:10px auto;max-width:480px}
+  footer{text-align:center;margin-top:40px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .hide{display:none}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:24px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Cio Bela Salons</div>
+  <h1>Your Waxing Appointment Forms</h1>
+  <div class="rule"><i></i></div>
+  <p class="lede">Please complete these forms before your waxing appointment. It takes about five minutes, and no payment is needed.</p>
+
+  <form id="f" novalidate>
+    <!-- 1. Specialist + details -->
+    <div class="card">
+      <div class="step">Step 1</div>
+      <h2>Your Information</h2>
+      <div class="grid">
+        <div class="full">
+          <label class="f">Your Waxing Specialist</label>
+          <label class="check" style="margin-top:4px"><input type="radio" name="artist" value="Zoey Faith Varner"><span>Zoey Faith Varner <span style="color:var(--muted)">· Zoey Faith | Divine Details</span></span></label>
+          <label class="check"><input type="radio" name="artist" value="Mia Anahi Tello"><span>Mia Anahi Tello <span style="color:var(--muted)">· Silktouchbymiaanahi</span></span></label>
+        </div>
+        <div><label class="f" for="first">First Name</label><input type="text" id="first" placeholder="First name" autocomplete="given-name"></div>
+        <div><label class="f" for="last">Last Name</label><input type="text" id="last" placeholder="Last name" autocomplete="family-name"></div>
+        <div><label class="f" for="email">Email Address</label><input type="email" id="email" placeholder="your@email.com" autocomplete="email"></div>
+        <div><label class="f" for="phone">Phone Number</label><input type="tel" id="phone" placeholder="(000) 000-0000" autocomplete="tel"></div>
+        <div><label class="f" for="code">Certificate or Promo Code</label><input type="text" id="code" autocomplete="off"><div class="hint">Optional. Only if you have one.</div></div>
+        <div><label class="f" for="appt">Appointment Date</label><input type="date" id="appt"><div class="hint">Leave blank if you haven't scheduled yet.</div></div>
+        <div class="full"><label class="f" for="notes">Notes for Your Specialist (optional)</label><textarea id="notes" rows="3" placeholder="Skin sensitivities, areas to avoid, previous reactions, etc."></textarea></div>
+      </div>
+    </div>
+
+    <!-- 2. Client type -->
+    <div class="card">
+      <div class="step">Step 2</div>
+      <h2>One Quick Question</h2>
+      <p style="font-size:15px;margin-bottom:12px">This helps us prepare the right paperwork for your visit. Please answer based on your <b style="font-weight:500">waxing history at Cio Bela specifically</b>.</p>
+      <label class="f">Is this your first time getting waxed at Cio Bela?</label>
+      <label class="check"><input type="radio" name="ctype" value="new"><span>🆕 <b style="font-weight:500">Yes, I'm new to waxing here</b><br><span style="color:var(--muted);font-size:13.5px">First time getting waxed at Cio Bela Salons</span></span></label>
+      <label class="check"><input type="radio" name="ctype" value="returning"><span>💖 <b style="font-weight:500">I've been waxed here before</b><br><span style="color:var(--muted);font-size:13.5px">I have a previous waxing appointment at Cio Bela</span></span></label>
+      <div id="lastBox" class="hide" style="margin-top:16px">
+        <label class="f">When was your last waxing appointment at Cio Bela?</label>
+        <label class="check"><input type="radio" name="last" value="recent"><span>✓ <b style="font-weight:500">Within the last 3 months</b><br><span style="color:var(--muted);font-size:13.5px">My consultation form is still current</span></span></label>
+        <label class="check"><input type="radio" name="last" value="old"><span>📅 <b style="font-weight:500">More than 3 months ago</b><br><span style="color:var(--muted);font-size:13.5px">I'll need to update my consultation form</span></span></label>
+      </div>
+    </div>
+
+    <!-- 3. Consultation (new, or returning 3+ months) -->
+    <div class="card hide" id="consult">
+      <div class="step">Step 3</div>
+      <h2>Client Consultation Form</h2>
+      <p style="font-size:15px;margin-bottom:6px">Please answer all questions honestly. This information helps your waxing specialist provide you with the safest, most effective service possible.</p>
+
+      <div class="wh">Medications &amp; Treatments</div>
+      <p style="font-size:14.5px">Are you currently using or have you used any of the following in the last 12 months?</p>
+      <div id="meds"></div>
+
+      <div class="wh">Medical Conditions</div>
+      <p style="font-size:14.5px">Do you have any of the following conditions?</p>
+      <div id="conds"></div>
+
+      <div class="wh">Allergies</div>
+      <label class="f" for="allergies" style="text-transform:none;letter-spacing:0;font-size:14px">Please list any known allergies (wax ingredients, latex, aloe, essential oils, etc.)</label>
+      <input type="text" id="allergies" placeholder="e.g. latex, fragrance, essential oils, or leave blank if none">
+
+      <div class="wh">Treatment History</div>
+      <label class="check"><input type="checkbox" id="negrx"><span>I have had a negative reaction to waxing in the past</span></label>
+      <label class="f" for="lastwax" style="margin-top:14px;text-transform:none;letter-spacing:0;font-size:14px">When was your last waxing service?</label>
+      <input type="text" id="lastwax" placeholder="e.g. 6 months ago, never, last week">
+
+      <div class="wh">Client Acknowledgement</div>
+      <div id="acks"></div>
+
+      <label class="f" for="csig" style="margin-top:18px">Sign Your Full Name</label>
+      <input type="text" id="csig" placeholder="Type your full legal name as your electronic signature">
+      <div class="sigdate" id="csigdate"></div>
+    </div>
+
+    <!-- 4. Note from our artists -->
+    <div class="card note">
+      <div class="step" id="noteStep">Step 3</div>
+      <h2>A Note From Our Artists 🌸</h2>
+      <p>Our waxing specialists are independent creatives. This is their craft, their passion, and their livelihood. When an appointment is missed or cancelled last-minute, that time slot cannot be filled and their income is directly affected.</p>
+      <p>We ask that you treat your appointment with the same care our artists put into their work. These policies exist to protect them and to ensure every client gets the undivided attention they deserve.</p>
+      <div class="wh">Cancellation &amp; Rescheduling Policy</div>
+      <ul class="pol">
+        <li><span class="ic">✓</span><span><b>More than 24 hours: You're good!</b>Reschedule once at no charge. Anything you prepaid carries over to the new appointment.</span></li>
+        <li><span class="ic">♡</span><span><b>Within 24 hours: Prepaid value is forfeited</b>Your artist has held this time for you. Any certificate, package or promotion used for this appointment will not be refunded or reissued. No exceptions.</span></li>
+        <li><span class="ic">♡</span><span><b>No-show: Prepaid value is forfeited</b>If something comes up, please reach out. Repeated no-shows may result in booking restrictions.</span></li>
+        <li><span class="ic">!</span><span><b>Running late? Please text ahead.</b>Arriving 15+ minutes late may result in a shortened service. Prepaid services remain non-refundable.</span></li>
+        <li><span class="ic">!</span><span><b>Pricing is a starting point.</b>Your artist will always communicate any adjustments before proceeding. No surprises.</span></li>
+      </ul>
+      <p><b style="font-weight:500">Thank you for being here.</b> These policies exist so our artists can show up for you fully, every single time. We look forward to your visit. 🌸</p>
+      <label class="check"><input type="checkbox" id="pol"><span>I have read and understood the cancellation policy. I respect our artist's time.</span></label>
+    </div>
+
+    <!-- 5. Waivers -->
+    <div class="card">
+      <div class="step" id="waiverStep">Step 4</div>
+      <h2>Client Waiver &amp; Consent</h2>
+      <p style="font-size:14.5px;margin-bottom:14px">Please read both waivers carefully and sign below. Both agreements are legally binding under the Texas Uniform Electronic Transactions Act (TUETA) and the federal E-SIGN Act. You must agree to all terms before submitting your forms.</p>
+      <div class="wbox" id="w1"></div>
+      <div class="snote">↓ Please scroll to read the full waiver</div>
+      <div class="wbox" id="w2"></div>
+      <div class="snote">↓ Please scroll to read the full artist release</div>
+
+      <p style="font-size:14.5px">Your waxing specialist: <b style="font-weight:500" class="aname">(choose in Step 1)</b></p>
+      <label class="check"><input type="checkbox" id="c1"><span>I have read and agree to the Cio Bela Salons Informed Consent, Waiver of Liability &amp; Indemnification Agreement</span></label>
+      <label class="check"><input type="checkbox" id="c2"><span>I have read and agree to the Independent Contractor Liability Release for <b style="font-weight:500" class="aname">(choose in Step 1)</b></span></label>
+      <label class="f" for="sig" style="margin-top:18px">Full Legal Name (Electronic Signature)</label>
+      <input type="text" id="sig" placeholder="Type your full legal name">
+      <div class="sigdate" id="sigdate"></div>
+
+      <button class="btn" type="submit" id="go">I Agree, Submit My Forms →</button>
+      <div class="err" id="err"></div>
+    </div>
+  </form>
+
+  <div class="card done hide" id="done">
+    <div class="step">Complete</div>
+    <h2>You're All Set.</h2>
+    <p>Your signed forms were saved for <span class="aname"></span> and the Cio Bela team. Thank you!</p>
+    <p style="color:var(--muted);font-size:14px">Save a copy for your records below.</p>
+    <button class="btn" type="button" id="save">Save My Signed Copy (PDF)</button>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:18px">To schedule or reschedule, call or text the salon team at <a href="tel:8322293155" style="color:var(--bark)">832-229-3155</a>.<br>When you arrive, look for the "Chinary Salon" sign.</p>
+  </div>
+
+  <footer>ciobelasalons.com</footer>
+</div>
+
+<script>
+const WORKER_URL = 'https://cio-bela-cert-forms.shawntyd96.workers.dev';
+const VERSION = 'wax-v1.0';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AN = '{ARTIST}';
+
+// Consultation items: copied word for word from the waxing booking flow.
+const MEDS = ['Accutane (Isotretinoin)','Retin-A, Retinol, Retinoids, or Vitamin A derivatives','Alpha/Beta Hydroxy Acids (AHAs/BHAs), Glycolic/Salicylic Peel','Antibiotics or blood thinners'];
+const CONDS = ['Diabetes','Epilepsy','Autoimmune Disorder','Heart Condition','Skin Disorders (Eczema, Psoriasis, Rosacea)','History of cold sores or fever blisters','Recent sun exposure, sunburn, or tanning bed use within 48 hours'];
+const ACKS = ['I certify that the information provided above is accurate and complete. I understand that failure to disclose medications or health conditions may result in adverse skin reactions.',
+  'I understand that waxing removes hair from the root and carries risks including redness, swelling, skin lifting, bruising, or ingrown hairs.',
+  'I understand that the service provider is an independent contractor, not an employee of Cio Bela Salons, and I agree to hold the salon harmless for any issues related to the service.',
+  'I agree to follow recommended post-waxing care (avoiding sun, heat, and exfoliation for 24-48 hours).'];
+
+// Waiver text: copied word for word from the waxing booking flow.
+// 'box' = boxed paragraph. {ARTIST} = chosen specialist's full name.
+const SALON = {
+  title: 'Cio Bela Salons: Informed Consent, Waiver of Liability & Indemnification Agreement',
+  parts: [
+    ['box','PLEASE READ THIS DOCUMENT CAREFULLY. BY SIGNING THIS DOCUMENT, YOU ARE WAIVING CERTAIN LEGAL RIGHTS, INCLUDING THE RIGHT TO SUE CIO BELA SALONS FOR NEGLIGENCE.'],
+    ['h','1. Independent Contractor Disclosure'],
+    ['p','I understand that all waxing services provided at Cio Bela Salons are performed by independent contractors. These individuals are not employees, agents, or servants of Cio Bela Salons. I acknowledge that Cio Bela Salons serves solely as the facility provider and does not supervise, direct, or control the professional services rendered by these independent contractors. I agree that Cio Bela Salons shall not be held liable for the actions, omissions, quality, or results of any services performed by an independent contractor.'],
+    ['h','2. Assumption of Risk'],
+    ['p','I am aware that waxing services involve the removal of hair from the root, which carries inherent risks, including but not limited to: skin sensitivity, redness, swelling, bruising, skin lifting, blistering, ingrown hairs, folliculitis, and allergic reactions to products. I voluntarily assume all risks associated with these services.'],
+    ['h','3. Waiver, Release, and Covenant Not to Sue'],
+    ['box','I, THE UNDERSIGNED, HEREBY RELEASE, WAIVE, AND DISCHARGE CIO BELA SALONS, ITS OWNERS, OFFICERS, AND EMPLOYEES FROM ANY AND ALL LIABILITY, CLAIMS, DEMANDS, OR CAUSES OF ACTION ARISING OUT OF OR RELATED TO ANY LOSS, DAMAGE, OR PERSONAL INJURY THAT MAY BE SUSTAINED BY ME DURING OR AS A RESULT OF THE WAXING SERVICES PERFORMED AT THIS FACILITY. THIS RELEASE APPLIES EVEN IF THE LOSS OR INJURY IS CAUSED BY THE NEGLIGENCE OF CIO BELA SALONS, ITS OWNERS, OR ITS EMPLOYEES.'],
+    ['h','4. Indemnification'],
+    ['p','I agree to indemnify, defend, and hold harmless Cio Bela Salons from any loss, liability, damage, or cost (including reasonable attorney\'s fees) that may occur as a result of my failure to disclose relevant medical history, skin conditions, or medications, or from any breach of this agreement by me.'],
+    ['h','5. Medical Disclosure and Warranty'],
+    ['p','I certify that I have truthfully disclosed all relevant medical information, including the use of skin-thinning medications (e.g., Accutane, Retin-A), medical conditions (e.g., diabetes), and skin sensitivities. I understand that failure to disclose this information increases the risk of adverse reactions and I accept full responsibility for any consequences arising from such failure.'],
+    ['h','6. Gross Negligence Exclusion'],
+    ['p','Nothing in this agreement shall be construed to release Cio Bela Salons from liability arising from gross negligence, willful misconduct, or intentional acts as defined under Texas law.'],
+    ['h','7. Governing Law'],
+    ['p','This agreement shall be governed by and construed in accordance with the laws of the State of Texas, and any legal action related to this agreement must be brought in the courts of the county where the salon is located.'],
+    ['box','I HAVE READ THIS DOCUMENT AND FULLY UNDERSTAND ITS CONTENTS. I AM AWARE THAT THIS IS A RELEASE OF LIABILITY AND A CONTRACT BETWEEN MYSELF AND CIO BELA SALONS, AND I SIGN IT OF MY OWN FREE WILL.']
+  ]
+};
+const ARTISTW = {
+  title: 'Independent Contractor Liability Release: {ARTIST}',
+  parts: [
+    ['h','1. Acknowledgment of Independent Status'],
+    ['p','I, the Client, understand that the service provider, {ARTIST}, is an independent professional and not an employee of Cio Bela Salons. I agree that any claims or disputes regarding the professional services rendered are solely between myself and the Contractor.'],
+    ['h','2. Informed Consent & Risk Disclosure'],
+    ['p','I understand that waxing is a cosmetic procedure that involves the removal of hair from the root. I acknowledge that I have been informed of the potential risks, which include but are not limited to: redness, swelling, skin sensitivity, bruising, skin lifting, allergic reactions, folliculitis, and ingrown hairs. I understand that individual skin reactions vary and that the Contractor cannot guarantee specific results.'],
+    ['h','3. Representation of Health & Disclosure'],
+    ['p','I certify that I have provided an accurate and complete medical history. I acknowledge that I have disclosed the use of any medications or topical products (such as Retin-A, Accutane, AHAs/BHAs, or antibiotics) that may thin the skin or increase sensitivity. I understand that failure to disclose this information may result in severe skin damage, for which I accept full responsibility.'],
+    ['h','4. Release and Waiver of Liability'],
+    ['box','TO THE MAXIMUM EXTENT PERMITTED BY TEXAS LAW, I HEREBY RELEASE, WAIVE, AND DISCHARGE {ARTIST} FROM ANY AND ALL LIABILITY, CLAIMS, DEMANDS, OR CAUSES OF ACTION ARISING OUT OF OR RELATED TO ANY LOSS, DAMAGE, OR PERSONAL INJURY (INCLUDING NEGLIGENCE) THAT MAY BE SUSTAINED BY ME AS A RESULT OF THE WAXING SERVICES PROVIDED.'],
+    ['h','5. Indemnification'],
+    ['p','I agree to indemnify, defend, and hold harmless {ARTIST} from any and all claims, damages, or legal expenses arising from my failure to disclose medical conditions or my failure to follow post-waxing aftercare instructions provided by the Contractor.'],
+    ['h','6. Governing Law'],
+    ['p','This agreement shall be governed by the laws of the State of Texas. Any dispute arising from this agreement shall be subject to the exclusive jurisdiction of the courts in Montgomery County, Texas.'],
+    ['box','I HAVE READ THIS DOCUMENT IN ITS ENTIRETY. I UNDERSTAND THAT BY SIGNING, I AM WAIVING LEGAL RIGHTS TO SUE THE SERVICE PROVIDER. I SIGN THIS VOLUNTARILY.']
+  ]
+};
+
+const artist = () => (document.querySelector('input[name=artist]:checked') || {}).value || '';
+const fill = (t, a) => t.split(AN).join(a || '[your specialist]');
+function render(doc, el){
+  const a = artist();
+  let h = `<div class="wtitle">${esc(fill(doc.title, a))}</div>`;
+  for (const [t, v] of doc.parts){
+    const x = esc(fill(v, a));
+    h += t === 'h' ? `<div class="wh">${x}</div>` : t === 'box' ? `<p style="border:1px solid var(--goldl);padding:10px 12px;border-radius:3px;font-size:13px">${x}</p>` : `<p>${x}</p>`;
+  }
+  $(el).innerHTML = h;
+}
+function renderAll(){
+  render(SALON,'w1'); render(ARTISTW,'w2');
+  document.querySelectorAll('.aname').forEach(e => e.textContent = artist() || '(choose in Step 1)');
+}
+const boxes = (arr, el, cls, bold) => $(el).innerHTML = arr.map((t,i)=>`<label class="check"><input type="checkbox" class="${cls}" value="${esc(t)}"><span>${bold?`<b style="font-weight:500">${esc(t)}</b>`:esc(t)}</span></label>`).join('');
+boxes(MEDS,'meds','med',true); boxes(CONDS,'conds','cond',false); boxes(ACKS,'acks','ack',false);
+renderAll();
+document.querySelectorAll('input[name=artist]').forEach(r => r.addEventListener('change', renderAll));
+
+const today = () => new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const sigNote = (inp, out) => $(inp).addEventListener('input', () => { $(out).textContent = $(inp).value.trim().length >= 3 ? 'Signed electronically on: ' + today() : ''; });
+sigNote('sig','sigdate'); sigNote('csig','csigdate');
+
+function needConsult(){
+  const t = (document.querySelector('input[name=ctype]:checked')||{}).value;
+  const l = (document.querySelector('input[name=last]:checked')||{}).value;
+  return t === 'new' || (t === 'returning' && l === 'old');
+}
+function updateFlow(){
+  const t = (document.querySelector('input[name=ctype]:checked')||{}).value;
+  $('lastBox').classList.toggle('hide', t !== 'returning');
+  const c = needConsult();
+  $('consult').classList.toggle('hide', !c);
+  $('noteStep').textContent = c ? 'Step 4' : 'Step 3';
+  $('waiverStep').textContent = c ? 'Step 5' : 'Step 4';
+}
+document.querySelectorAll('input[name=ctype],input[name=last]').forEach(r => r.addEventListener('change', updateFlow));
+
+let saved = null;
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); $('err').textContent = '';
+  const ctype = (document.querySelector('input[name=ctype]:checked')||{}).value || '';
+  const last = (document.querySelector('input[name=last]:checked')||{}).value || '';
+  const consult = needConsult();
+  const v = {
+    service:'Waxing', artistName:artist(),
+    firstName:$('first').value.trim(), lastName:$('last').value.trim(), email:$('email').value.trim(),
+    phone:$('phone').value.trim(), certificateCode:$('code').value.trim(), appointmentDate:$('appt').value,
+    notes:$('notes').value.trim(), signature:$('sig').value.trim(),
+    clientType: ctype === 'new' ? 'New' : (last === 'recent' ? 'Returning, within 3 months' : last === 'old' ? 'Returning, 3+ months' : ''),
+    policyAgreed:$('pol').checked, salonWaiverSigned:$('c1').checked, artistWaiverSigned:$('c2').checked, waiverVersion:VERSION,
+    consultation: consult ? {
+      medications:[...document.querySelectorAll('.med:checked')].map(x=>x.value),
+      conditions:[...document.querySelectorAll('.cond:checked')].map(x=>x.value),
+      allergies:$('allergies').value.trim(), negativeReaction:$('negrx').checked, lastWax:$('lastwax').value.trim(),
+      acknowledged:[...document.querySelectorAll('.ack')].every(x=>x.checked), signature:$('csig').value.trim()
+    } : null
+  };
+  const miss = [];
+  if(!v.artistName) miss.push('your waxing specialist');
+  if(!v.firstName) miss.push('first name'); if(!v.lastName) miss.push('last name');
+  if(!/^\S+@\S+\.\S+$/.test(v.email)) miss.push('a valid email'); if(v.phone.replace(/\D/g,'').length<10) miss.push('a phone number');
+  if(!ctype || (ctype==='returning' && !last)) miss.push('the question in Step 2');
+  if(consult && !v.consultation.acknowledged) miss.push('all four Client Acknowledgement boxes');
+  if(consult && v.consultation.signature.length < 3) miss.push('your consultation signature');
+  if(!v.policyAgreed) miss.push('the policy checkbox');
+  if(v.signature.length < 3) miss.push('your full legal name as your waiver signature');
+  if(!v.salonWaiverSigned || !v.artistWaiverSigned) miss.push('both waiver checkboxes');
+  if(miss.length){ $('err').textContent = 'Please add ' + miss.join(', ') + '.'; return; }
+
+  $('go').disabled = true; $('go').textContent = 'Saving…';
+  try{
+    const r = await fetch(WORKER_URL + '/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(v)});
+    const j = await r.json();
+    if(!r.ok || !j.success) throw new Error(j.error || 'Save failed');
+    saved = Object.assign(v, {id:j.id, signedAt:j.signedAt});
+    $('f').classList.add('hide'); $('done').classList.remove('hide'); renderAll(); window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){
+    $('err').textContent = 'We could not save your forms. Please check your connection and try again, or text us at 832-229-3155.';
+    $('go').disabled = false; $('go').textContent = 'I Agree, Submit My Forms →';
+  }
+});
+
+function buildPdf(v){
+  const { jsPDF } = window.jspdf; const d = new jsPDF({unit:'pt', format:'letter'});
+  const W = 612, M = 54, max = W - 2*M; let y = 64;
+  const need = n => { if (y + n > 740){ d.addPage(); y = 64; } };
+  const line = (txt, size=10, style='normal', gap=4, indent=0) => {
+    d.setFont('helvetica', style); d.setFontSize(size);
+    for (const l of d.splitTextToSize(txt, max - indent)){ need(size+gap); d.text(l, M+indent, y); y += size + gap; }
+  };
+  const A = v.artistName;
+  d.setTextColor(44,32,22);
+  line('CIO BELA SALONS', 9, 'normal', 6); line('Waxing Appointment Forms', 16, 'bold', 10);
+  line(`Client: ${v.firstName} ${v.lastName}   |   Email: ${v.email}   |   Phone: ${v.phone}`, 9.5);
+  line(`Specialist: ${A}   |   Certificate/promo code: ${v.certificateCode || 'none'}   |   Appointment date: ${v.appointmentDate || 'to be scheduled'}`, 9.5);
+  line(`Client type: ${v.clientType}`, 9.5);
+  if (v.notes) line('Notes for specialist: ' + v.notes, 9.5);
+  if (v.consultation){
+    const c = v.consultation; y += 8;
+    line('Client Consultation Form', 12, 'bold', 6);
+    line('Medications & treatments (last 12 months): ' + (c.medications.length ? c.medications.join('; ') : 'none checked'), 9.5);
+    line('Medical conditions: ' + (c.conditions.length ? c.conditions.join('; ') : 'none checked'), 9.5);
+    line('Allergies: ' + (c.allergies || 'none listed'), 9.5);
+    line('Negative reaction to waxing in the past: ' + (c.negativeReaction ? 'Yes' : 'No'), 9.5);
+    line('Last waxing service: ' + (c.lastWax || 'not given'), 9.5);
+    ACKS.forEach(t => line('[X] ' + t, 9.5, 'normal', 3));
+    line('Consultation signed by: ' + c.signature, 10, 'bold', 6);
+  }
+  y += 8; line('Cancellation & Rescheduling Policy', 12, 'bold', 6);
+  ['More than 24 hours: Reschedule once at no charge. Anything you prepaid carries over to the new appointment.',
+   'Within 24 hours: Any certificate, package or promotion used for this appointment is forfeited and will not be refunded or reissued. No exceptions.',
+   'No-show: Any prepaid value is forfeited. Repeated no-shows may result in booking restrictions.',
+   'Running late: Arriving 15+ minutes late may result in a shortened service. Prepaid services remain non-refundable.',
+   'Pricing is a starting point. Your artist will always communicate any adjustments before proceeding.']
+   .forEach(t => line('• ' + t, 9.5, 'normal', 3, 6));
+  line('[X] I have read and understood the cancellation policy. I respect our artist\'s time.', 9.5, 'bold');
+  for (const doc of [SALON, ARTISTW]){
+    y += 10; line(fill(doc.title, A), 12, 'bold', 6);
+    for (const [t, val] of doc.parts){ const x = fill(val, A); if (t === 'h') { y += 2; line(x, 10, 'bold', 4); } else line(x, 9.5, t === 'box' ? 'bold' : 'normal', 3); }
+  }
+  y += 12; line('Electronic Signature', 12, 'bold', 6);
+  line('[X] I have read and agree to the Cio Bela Salons Informed Consent, Waiver of Liability & Indemnification Agreement', 9.5);
+  line(`[X] I have read and agree to the Independent Contractor Liability Release for ${A}`, 9.5);
+  line(`Signed by: ${v.signature}`, 11, 'bold', 6);
+  line(`Signed electronically on ${new Date(v.signedAt).toLocaleString('en-US',{timeZone:'America/Chicago'})} (Central). Record ID: ${v.id}. Version: ${VERSION}.`, 8.5);
+  line('Legally binding under TUETA and the E-SIGN Act.', 8.5);
+  return d;
+}
+
+$('save').addEventListener('click', async () => {
+  if(!saved) return;
+  const name = `CioBela-Waxing-Forms-${saved.firstName}-${saved.lastName}.pdf`.replace(/[^A-Za-z0-9._-]/g,'');
+  const blob = buildPdf(saved).output('blob');
+  const file = new File([blob], name, {type:'application/pdf'});
+  try{
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:'Cio Bela signed forms'}); return; }
+  }catch(e){ if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+</body>
+</html>
