@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Certificate Forms: Signed Records | Cio Bela</title>
+<title>Client Forms: Signed Records | Cio Bela</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   body{background:#F5F0E8;color:#2C2016;font-family:'Jost',sans-serif;font-weight:300;margin:0}
@@ -24,8 +24,8 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Certificate Forms</h1>
-  <div class="sub">Signed lash forms from holiday certificate clients (Londyn Cook). Separate from the booking system's waiver records. Full contact details stay in Cloudflare.</div>
+  <h1>Client Forms</h1>
+  <div class="sub">Signed forms from the no-deposit client forms pages. Separate from the booking system's waiver records. Full contact details stay in Cloudflare.</div>
   <div class="row">
     <button id="load">Refresh</button>
     <button id="csv" style="background:transparent;color:#2C2016;border:1px solid #2C2016">Download CSV</button>
@@ -45,7 +45,7 @@ async function load(){
     msg.textContent = rows.length ? '' : 'No signed forms yet.';
     document.getElementById('list').innerHTML = rows.map(x => `<div class="rec">
       <div class="nm">${esc(x.firstName)} ${esc(x.lastName)}</div>
-      <div>Certificate: <b>${esc(x.certificateCode || 'not provided')}</b> · Appointment: <b>${esc(x.appointmentDate || 'not scheduled')}</b></div>
+      <div>Code: <b>${esc(x.certificateCode || 'none')}</b> · Appointment: <b>${esc(x.appointmentDate || 'not scheduled')}</b></div>
       ${x.notes ? `<div>Notes: ${esc(x.notes)}</div>` : ''}
       <div class="ok">✓ Policy · ✓ Salon waiver · ✓ Artist release · Signed as "${esc(x.signature)}"</div>
       <div class="meta">${new Date(x.signedAt).toLocaleString('en-US',{timeZone:'America/Chicago'})} · ${esc(x.artistName)} · ${esc(x.waiverVersion)}</div>
@@ -58,7 +58,7 @@ document.getElementById('csv').onclick = () => {
   if (!rows.length) { document.getElementById('msg').textContent = 'Load the records first.'; return; }
   const cols = ['signedAt','firstName','lastName','certificateCode','appointmentDate','notes','signature','artistName','waiverVersion','id'];
   const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => '"' + String(r[c] ?? '').replace(/"/g,'""') + '"').join(','))).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'cio-bela-certificate-forms.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'cio-bela-client-forms.csv'; a.click();
 };
 </script>
 </body>

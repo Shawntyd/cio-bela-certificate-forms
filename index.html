@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Certificate Client Forms | Cio Bela Salons</title>
+<title>Lash Client Forms | Cio Bela Salons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@
   <div class="eyebrow">Cio Bela Salons</div>
   <h1>Your Lash Appointment Forms</h1>
   <div class="rule"><i></i></div>
-  <p class="lede">For holiday certificate clients of Londyn Cook. Please complete these forms before your appointment. It takes about five minutes, and no payment is needed.</p>
+  <p class="lede">For clients of Londyn Cook. Please complete these forms before your appointment. It takes about five minutes, and no payment is needed.</p>
 
   <form id="f" novalidate>
     <!-- 1. Details -->
@@ -72,7 +72,7 @@
         <div><label class="f" for="last">Last Name</label><input type="text" id="last" autocomplete="family-name" required></div>
         <div><label class="f" for="email">Email Address</label><input type="email" id="email" autocomplete="email" required></div>
         <div><label class="f" for="phone">Phone Number</label><input type="tel" id="phone" autocomplete="tel" required></div>
-        <div><label class="f" for="code">Certificate Code</label><input type="text" id="code" autocomplete="off"><div class="hint">Found on your certificate, if you have it handy.</div></div>
+        <div><label class="f" for="code">Certificate or Promo Code</label><input type="text" id="code" autocomplete="off"><div class="hint">Optional. Only if you have one.</div></div>
         <div><label class="f" for="appt">Appointment Date</label><input type="date" id="appt"><div class="hint">Leave blank if you haven't scheduled yet.</div></div>
         <div class="full"><label class="f" for="notes">Notes for Your Artist (optional)</label><textarea id="notes" rows="3"></textarea></div>
       </div>
@@ -86,14 +86,14 @@
       <p>We ask that you treat your appointment with the same care our artists put into their work. These policies exist to protect them and to ensure every client gets the undivided attention they deserve.</p>
       <div class="wh">Cancellation &amp; Rescheduling Policy</div>
       <ul class="pol">
-        <li><span class="ic">✓</span><span><b>More than 24 hours: You're good!</b>Reschedule once at no charge. Your certificate carries over to the new appointment.</span></li>
-        <li><span class="ic">♡</span><span><b>Within 24 hours: Certificate is voided</b>Your artist has held this time for you. The certificate will not be refunded or reissued. No exceptions.</span></li>
-        <li><span class="ic">♡</span><span><b>No-show: Certificate is voided</b>If something comes up, please reach out. Repeated no-shows may result in booking restrictions.</span></li>
-        <li><span class="ic">!</span><span><b>Running late? Please text ahead.</b>Arriving 15+ minutes late may result in a shortened service. Certificate remains non-refundable.</span></li>
+        <li><span class="ic">✓</span><span><b>More than 24 hours: You're good!</b>Reschedule once at no charge. Anything you prepaid carries over to the new appointment.</span></li>
+        <li><span class="ic">♡</span><span><b>Within 24 hours: Prepaid value is forfeited</b>Your artist has held this time for you. Any certificate, package or promotion used for this appointment will not be refunded or reissued. No exceptions.</span></li>
+        <li><span class="ic">♡</span><span><b>No-show: Prepaid value is forfeited</b>If something comes up, please reach out. Repeated no-shows may result in booking restrictions.</span></li>
+        <li><span class="ic">!</span><span><b>Running late? Please text ahead.</b>Arriving 15+ minutes late may result in a shortened service. Prepaid services remain non-refundable.</span></li>
         <li><span class="ic">!</span><span><b>Pricing is a starting point.</b>Your artist will always communicate any adjustments before proceeding. No surprises.</span></li>
       </ul>
       <p>Thank you for being here. These policies exist so our artists can show up for you fully, every single time. We look forward to your visit. 🌸</p>
-      <label class="check"><input type="checkbox" id="pol"><span>I have read and understood the certificate and cancellation policy. I respect our artist's time.</span></label>
+      <label class="check"><input type="checkbox" id="pol"><span>I have read and understood the cancellation policy. I respect our artist's time.</span></label>
     </div>
 
     <!-- 3. Waivers -->
@@ -135,10 +135,10 @@
 <script>
 const WORKER_URL = 'https://cio-bela-cert-forms.shawntyd96.workers.dev';
 const ARTIST = 'Londyn Cook';
-const VERSION = 'lash-cert-v1.1';
+const VERSION = 'lash-v1.2';
 
 // Waiver text: copied word for word from the live lash booking flow.
-// Only the deposit lines in section 6 were changed to certificate terms.
+// Only the deposit lines in section 6 were changed (no deposit is taken on this page).
 const SALON = {
   title: 'Cio Bela Salons: Client Waiver & Consent',
   sections: [
@@ -173,12 +173,12 @@ const SALON = {
         'Cio Bela Salons does not supervise or control service delivery methods.',
         'Each artist operates as an independent business entity.',
         'Each artist maintains their own valid TDLR license authorizing eyelash extension services.']]]],
-    ['6. Certificate & Cancellation Policy', [
-      ['ul',['Certificate: Holiday certificates are non-refundable and are applied toward the service shown on the certificate.',
-        '24+ hours notice: May reschedule once. Certificate transfers to the new appointment.',
-        'Within 24 hours: Certificate is voided. No exceptions.',
-        'No-show: Certificate is voided. May result in future booking restrictions.',
-        'Late arrivals (15+ min): Appointment may be shortened. Certificate remains non-refundable.',
+    ['6. Prepaid Services & Cancellation Policy', [
+      ['ul',['Prepaid services: Certificates, packages, and promotions are non-refundable and are applied toward the service they cover.',
+        '24+ hours notice: May reschedule once. Any prepaid service transfers to the new appointment.',
+        'Within 24 hours: Any prepaid service for the appointment is forfeited. No exceptions.',
+        'No-show: Any prepaid service is forfeited. May result in future booking restrictions.',
+        'Late arrivals (15+ min): Appointment may be shortened. Prepaid services remain non-refundable.',
         'Pricing: All listed prices are starting prices. Artist will communicate any adjustments before proceeding.']]]],
     ['7. TDLR Complaint Rights', [
       ['p','The Texas Department of Licensing and Regulation (TDLR) regulates eyelash extension services in Texas. To file a complaint: tdlr.texas.gov/complaints · (800) 803-9202 · P.O. Box 12157, Austin, TX 78711']]],
@@ -268,19 +268,19 @@ function buildPdf(v){
     for (const l of d.splitTextToSize(txt, max - indent)){ need(size+gap); d.text(l, M+indent, y); y += size + gap; }
   };
   d.setTextColor(44,32,22);
-  line('CIO BELA SALONS', 9, 'normal', 6); line('Lash Appointment Forms: Holiday Certificate Client', 16, 'bold', 10);
+  line('CIO BELA SALONS', 9, 'normal', 6); line('Lash Appointment Forms', 16, 'bold', 10);
   line(`Client: ${v.firstName} ${v.lastName}   |   Email: ${v.email}   |   Phone: ${v.phone}`, 9.5);
-  line(`Artist: ${ARTIST}   |   Certificate code: ${v.certificateCode || 'not provided'}   |   Appointment date: ${v.appointmentDate || 'to be scheduled'}`, 9.5);
+  line(`Artist: ${ARTIST}   |   Certificate/promo code: ${v.certificateCode || 'none'}   |   Appointment date: ${v.appointmentDate || 'to be scheduled'}`, 9.5);
   if (v.notes) line('Notes for artist: ' + v.notes, 9.5);
   y += 8;
   line('Cancellation & Rescheduling Policy', 12, 'bold', 6);
-  ['More than 24 hours: Reschedule once at no charge. Your certificate carries over to the new appointment.',
-   'Within 24 hours: Certificate is voided. The certificate will not be refunded or reissued. No exceptions.',
-   'No-show: Certificate is voided. Repeated no-shows may result in booking restrictions.',
-   'Running late: Arriving 15+ minutes late may result in a shortened service. Certificate remains non-refundable.',
+  ['More than 24 hours: Reschedule once at no charge. Anything you prepaid carries over to the new appointment.',
+   'Within 24 hours: Any certificate, package or promotion used for this appointment is forfeited and will not be refunded or reissued. No exceptions.',
+   'No-show: Any prepaid value is forfeited. Repeated no-shows may result in booking restrictions.',
+   'Running late: Arriving 15+ minutes late may result in a shortened service. Prepaid services remain non-refundable.',
    'Pricing is a starting point. Your artist will always communicate any adjustments before proceeding.']
    .forEach(t => line('• ' + t, 9.5, 'normal', 3, 6));
-  line('[X] I have read and understood the certificate and cancellation policy. I respect our artist\'s time.', 9.5, 'bold');
+  line('[X] I have read and understood the cancellation policy. I respect our artist\'s time.', 9.5, 'bold');
   for (const doc of [SALON, ARTISTW, PHOTO]){
     y += 10; line(doc.title, 12, 'bold', 6);
     for (const [head, parts] of doc.sections){
