@@ -278,6 +278,8 @@ function updateFlow(){
 }
 document.querySelectorAll('input[name=ctype],input[name=last]').forEach(r => r.addEventListener('change', updateFlow));
 
+function snapshot(){ return [...document.querySelectorAll('#f .card')].filter(c=>!c.classList.contains('hide')).map(c=>c.innerText.trim()).join('\n\n----------\n\n'); }
+
 let saved = null;
 $('f').addEventListener('submit', async e => {
   e.preventDefault(); $('err').textContent = '';
@@ -290,7 +292,7 @@ $('f').addEventListener('submit', async e => {
     phone:$('phone').value.trim(), certificateCode:$('code').value.trim(), appointmentDate:$('appt').value,
     notes:$('notes').value.trim(), signature:$('sig').value.trim(),
     clientType: ctype === 'new' ? 'New' : (last === 'recent' ? 'Returning, within 3 months' : last === 'old' ? 'Returning, 3+ months' : ''),
-    policyAgreed:$('pol').checked, salonWaiverSigned:$('c1').checked, artistWaiverSigned:$('c2').checked, waiverVersion:VERSION,
+    policyAgreed:$('pol').checked, salonWaiverSigned:$('c1').checked, artistWaiverSigned:$('c2').checked, waiverVersion:VERSION, agreedText:snapshot(),
     consultation: consult ? {
       medications:[...document.querySelectorAll('.med:checked')].map(x=>x.value),
       conditions:[...document.querySelectorAll('.cond:checked')].map(x=>x.value),

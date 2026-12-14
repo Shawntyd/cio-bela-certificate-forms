@@ -11,7 +11,7 @@ function cors(origin) {
   return {
     'Access-Control-Allow-Origin': origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key',
     'Content-Type': 'application/json'
   };
 }
@@ -89,6 +89,7 @@ export default {
         notes: clip(b.notes, 1000), certificateCode: clip(b.certificateCode, 60),
         appointmentDate: clip(b.appointmentDate, 20),
         clientType: clip(b.clientType, 40), consultation,
+        agreedText: clip(b.agreedText, 80000),
         signature: clip(b.signature, 120),
         policyAgreed: true, salonWaiverSigned: true, artistWaiverSigned: true,
         waiverVersion: clip(b.waiverVersion, 40) || 'lash-cert-v1.0',
@@ -110,6 +111,13 @@ export default {
           notes: r.notes, signature: r.signature, waiverVersion: r.waiverVersion, clientType: r.clientType || '',
           consultationOnFile: !!r.consultation }))
       }, h);
+    }
+
+    // Full signed form (passcode required: contains contact + health info)
+    if (request.method === 'GET' && url.pathname === '/record') {
+      if (!env.ADMIN_KEY || request.headers.get('X-Admin-Key') !== env.ADMIN_KEY) return json({ error: 'Wrong passcode' }, h, 401);
+      const v = await env.CERT_WAIVERS.get('waiver:' + clip(url.searchParams.get('id'), 80));
+      return v ? new Response(v, { headers: h }) : json({ error: 'Not found' }, h, 404);
     }
 
     // Run a backup now (safe to call; at most once every 10 minutes)

@@ -229,6 +229,8 @@ const $ = id => document.getElementById(id);
 const today = () => new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 $('sigdate').textContent = 'Date signed: ' + today();
 
+function snapshot(){ return [...document.querySelectorAll('#f .card')].filter(c=>!c.classList.contains('hide')).map(c=>c.innerText.trim()).join('\n\n----------\n\n'); }
+
 let saved = null;
 $('f').addEventListener('submit', async e => {
   e.preventDefault(); $('err').textContent = '';
@@ -236,7 +238,7 @@ $('f').addEventListener('submit', async e => {
     firstName:$('first').value.trim(), lastName:$('last').value.trim(), email:$('email').value.trim(),
     phone:$('phone').value.trim(), certificateCode:$('code').value.trim(), appointmentDate:$('appt').value,
     notes:$('notes').value.trim(), signature:$('sig').value.trim(),
-    policyAgreed:$('pol').checked, salonWaiverSigned:$('c1').checked, artistWaiverSigned:$('c2').checked, waiverVersion:VERSION
+    policyAgreed:$('pol').checked, salonWaiverSigned:$('c1').checked, artistWaiverSigned:$('c2').checked, waiverVersion:VERSION, agreedText:snapshot()
   };
   const miss = [];
   if(!v.firstName) miss.push('first name'); if(!v.lastName) miss.push('last name');

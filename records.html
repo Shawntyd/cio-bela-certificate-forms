@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Client Forms: Signed Records | Cio Bela</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   body{background:#F5F0E8;color:#2C2016;font-family:'Jost',sans-serif;font-weight:300;margin:0}
@@ -20,12 +21,20 @@
   .meta{color:#7A6A58;font-size:12.5px;margin-top:6px}
   .ok{color:#5C7A4A}
   #msg{color:#A2443A;margin-top:12px}
+  .vbtn{margin-top:10px;padding:9px 14px;font-size:11px}
+  #ov{position:fixed;inset:0;background:rgba(26,20,16,.55);display:none;overflow-y:auto;padding:24px 12px;z-index:9}
+  #ov .sheet{max-width:760px;margin:0 auto;background:#fff;border-radius:6px;padding:26px 22px}
+  #ov h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:30px;margin:0 0 4px}
+  #ov .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#B8935A;margin:18px 0 6px;font-weight:500}
+  #ov .kv{font-size:14px;line-height:1.7}
+  #ov pre{white-space:pre-wrap;font:13.5px/1.6 'Jost',sans-serif;background:#FBF8F3;border:1px solid #E4D9C8;border-radius:4px;padding:14px;margin:0}
+  #ov .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Client Forms</h1>
-  <div class="sub">Signed forms from the no-deposit client forms pages. Separate from the booking system's waiver records. Contact details and consultation answers are kept privately in Cloudflare and the nightly backup.</div>
+  <div class="sub">Signed forms from the no-deposit client forms pages. Separate from the booking system's waiver records. Tap “View full signed form” for the complete record (passcode required, since it includes contact and health details).</div>
   <div class="row">
     <button id="load">Refresh</button>
     <button id="csv" style="background:transparent;color:#2C2016;border:1px solid #2C2016">Download CSV</button>
@@ -34,6 +43,15 @@
   <div id="msg"></div>
   <div id="list"></div>
 </div>
+<div id="ov"><div class="sheet">
+  <div class="bar"><button id="ovPdf">Save PDF</button><button id="ovClose" style="background:transparent;color:#2C2016;border:1px solid #2C2016">Close</button></div>
+  <div id="ovKey" style="display:none">
+    <p style="font-size:14px">Full signed forms include contact and health details, so they need the passcode.</p>
+    <div class="row"><input type="password" id="key" placeholder="Passcode" autocomplete="current-password"><button id="keyGo">Open</button></div>
+    <div id="keyErr" style="color:#A2443A;margin-top:8px;font-size:14px"></div>
+  </div>
+  <div id="ovBody"></div>
+</div></div>
 <script>
 const WORKER_URL = 'https://cio-bela-cert-forms.shawntyd96.workers.dev';
 let rows = [];
@@ -52,10 +70,80 @@ async function load(){
       ${x.notes ? `<div>Notes: ${esc(x.notes)}</div>` : ''}
       <div class="ok">✓ Policy · ✓ Salon waiver · ✓ Artist release${x.consultationOnFile ? ' · ✓ Consultation' : ''} · Signed as "${esc(x.signature)}"</div>
       <div class="meta">${new Date(x.signedAt).toLocaleString('en-US',{timeZone:'America/Chicago'})} · ${esc(x.waiverVersion)}</div>
+      <button class="vbtn" data-id="${esc(x.id)}">View full signed form</button>
     </div>`).join('');
   }catch(e){ msg.textContent = 'Could not load records.'; }
 }
 document.getElementById('load').onclick = load;
+
+// ---- Full signed form view (passcode protected) ----
+const $ = id => document.getElementById(id);
+let openId = null, current = null;
+const getKey = () => { try { return localStorage.getItem('cbFormsKey') || ''; } catch(e) { return ''; } };
+const setKey = k => { try { localStorage.setItem('cbFormsKey', k); } catch(e) {} };
+const when = t => new Date(t).toLocaleString('en-US',{timeZone:'America/Chicago'}) + ' (Central)';
+function fields(r){
+  const L = [
+    ['Service', r.service || 'Lashes'], ['Artist', r.artistName], ['Client', r.firstName + ' ' + r.lastName],
+    ['Email', r.email], ['Phone', r.phone], ['Certificate / promo code', r.certificateCode || 'none'],
+    ['Appointment date', r.appointmentDate || 'not scheduled'], ['Notes', r.notes || 'none']];
+  if (r.clientType) L.push(['Client type', r.clientType]);
+  return L;
+}
+function consultLines(c){
+  if (!c) return [];
+  return [['Medications & treatments (last 12 months)', c.medications.length ? c.medications.join('; ') : 'none checked'],
+    ['Medical conditions', c.conditions.length ? c.conditions.join('; ') : 'none checked'],
+    ['Allergies', c.allergies || 'none listed'], ['Negative reaction to waxing in the past', c.negativeReaction ? 'Yes' : 'No'],
+    ['Last waxing service', c.lastWax || 'not given'], ['Client Acknowledgement', 'All four boxes checked'],
+    ['Consultation signed as', c.signature]];
+}
+function sigLines(r){
+  return [['Typed signature', r.signature], ['Signed', when(r.signedAt)], ['Agreed to', 'Cancellation policy ✓  Salon waiver ✓  Artist release ✓'],
+    ['IP address', r.ipAddress], ['Device', r.userAgent || ''], ['Form version', r.waiverVersion], ['Record ID', r.id]];
+}
+function show(r){
+  current = r;
+  const kv = arr => arr.map(([k,v]) => `<div><b style="font-weight:500">${esc(k)}:</b> ${esc(v)}</div>`).join('');
+  $('ovBody').innerHTML = `<h2>${esc(r.firstName)} ${esc(r.lastName)}</h2>
+    <div style="color:#7A6A58;font-size:13px">Signed ${esc(when(r.signedAt))}</div>
+    <div class="lbl">Client details</div><div class="kv">${kv(fields(r))}</div>
+    ${r.consultation ? `<div class="lbl">Client consultation form</div><div class="kv">${kv(consultLines(r.consultation))}</div>` : ''}
+    <div class="lbl">Electronic signature record</div><div class="kv">${kv(sigLines(r))}</div>
+    <div class="lbl">Exact text the client saw and agreed to</div>
+    ${r.agreedText ? `<pre>${esc(r.agreedText)}</pre>` : `<p style="font-size:14px">This form was signed before exact-text copies were saved (Dec 14, 2026). It was signed on form version <b>${esc(r.waiverVersion)}</b>; that version's wording is kept in the page history on GitHub.</p>`}`;
+}
+async function openRecord(id){
+  openId = id; $('ov').style.display = 'block'; $('ovBody').innerHTML = 'Loading…'; $('ovKey').style.display = 'none'; current = null;
+  const key = getKey();
+  if (!key) { $('ovBody').innerHTML = ''; $('ovKey').style.display = 'block'; return; }
+  try {
+    const r = await fetch(WORKER_URL + '/record?id=' + encodeURIComponent(id), { headers: { 'X-Admin-Key': key } });
+    if (r.status === 401) { setKey(''); $('ovBody').innerHTML = ''; $('ovKey').style.display = 'block'; $('keyErr').textContent = key ? 'That passcode did not work.' : ''; return; }
+    if (!r.ok) throw new Error();
+    show(await r.json());
+  } catch(e) { $('ovBody').innerHTML = 'Could not load this form. Check your connection and try again.'; }
+}
+document.addEventListener('click', e => { const b = e.target.closest('.vbtn'); if (b) openRecord(b.dataset.id); });
+$('keyGo').onclick = () => { setKey($('key').value.trim()); $('keyErr').textContent = ''; openRecord(openId); };
+$('ovClose').onclick = () => { $('ov').style.display = 'none'; };
+$('ovPdf').onclick = () => {
+  if (!current) return; const r = current;
+  const { jsPDF } = window.jspdf; const d = new jsPDF({unit:'pt', format:'letter'});
+  const M = 54, max = 612 - 2*M; let y = 64;
+  const clean = t => String(t).replace(/✓/g,'[x]').replace(/[→]/g,'->').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[^\x00-\xFF\n]/g,'');
+  const line = (t, size=10, style='normal', gap=4) => { d.setFont('helvetica', style); d.setFontSize(size);
+    for (const l of d.splitTextToSize(clean(t), max)) { if (y + size + gap > 740) { d.addPage(); y = 64; } d.text(l, M, y); y += size + gap; } };
+  const sec = (title, arr) => { y += 8; line(title, 12, 'bold', 6); arr.forEach(([k,v]) => line(k + ': ' + v, 9.5, 'normal', 3)); };
+  d.setTextColor(44,32,22);
+  line('CIO BELA SALONS', 9, 'normal', 6); line('Signed Client Forms: ' + r.firstName + ' ' + r.lastName, 16, 'bold', 10);
+  sec('Client details', fields(r));
+  if (r.consultation) sec('Client consultation form', consultLines(r.consultation));
+  sec('Electronic signature record', sigLines(r).map(([k,v]) => [k, String(v).replace(/✓/g,'(checked)')]));
+  y += 8; line('Exact text the client saw and agreed to', 12, 'bold', 6);
+  line(r.agreedText || ('Signed on form version ' + r.waiverVersion + ' (before exact-text copies were saved).'), 9, 'normal', 3);
+  d.save(('CioBela-Signed-' + (r.service||'Lashes') + '-' + r.firstName + '-' + r.lastName + '.pdf').replace(/[^A-Za-z0-9._-]/g,''));
+};
 load();
 document.getElementById('csv').onclick = () => {
   if (!rows.length) { document.getElementById('msg').textContent = 'Load the records first.'; return; }
